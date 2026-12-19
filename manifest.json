@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Better ACSIS",
+  "version": "1.0.0",
+  "description": "A cleaner, modern view of Algonquin College's ACSIS pages, with the original design one switch away.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://acsis.algonquincollege.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://acsis.algonquincollege.com/*"],
+      "css": ["acsis-modern.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

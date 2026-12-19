@@ -1,0 +1,369 @@
+/* The mode switch remains visible in both appearances. */
+#better-acsis-control {
+  all: initial !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2147483646 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  line-height: normal !important;
+}
+
+#better-acsis-control *,
+#better-acsis-control *::before,
+#better-acsis-control *::after {
+  box-sizing: border-box !important;
+}
+
+#better-acsis-control .bar {
+  min-height: 62px !important;
+  padding: 0 clamp(16px, 4vw, 44px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  color: #fff !important;
+  background: #064b3b !important;
+  border: 0 !important;
+  border-bottom: 3px solid #8dbf3f !important;
+  border-radius: 0 !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+#better-acsis-control .brand {
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+#better-acsis-control .brand-mark {
+  width: 38px !important;
+  height: 38px !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  border: 1px solid rgb(255 255 255 / 65%) !important;
+  border-radius: 4px !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+}
+
+#better-acsis-control .brand-name,
+#better-acsis-control .brand-caption {
+  display: block !important;
+  color: #fff !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  text-decoration: none !important;
+}
+
+#better-acsis-control .brand-name {
+  overflow: hidden !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#better-acsis-control .brand-caption {
+  margin-top: 3px !important;
+  color: rgb(255 255 255 / 78%) !important;
+  font-size: 11px !important;
+  letter-spacing: .025em !important;
+}
+
+#better-acsis-control .mode-control {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 0 0 auto !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+#better-acsis-control .mode-label {
+  color: #fff !important;
+  opacity: .7 !important;
+  transition: opacity 120ms ease !important;
+}
+
+#better-acsis-control .mode-label.active { opacity: 1 !important; }
+
+#better-acsis-control .switch {
+  position: relative !important;
+  width: 44px !important;
+  height: 24px !important;
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#better-acsis-control .switch input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+#better-acsis-control .track {
+  position: absolute !important;
+  inset: 0 !important;
+  border: 1px solid rgb(255 255 255 / 60%) !important;
+  border-radius: 99px !important;
+  background: rgb(255 255 255 / 18%) !important;
+  cursor: pointer !important;
+  transition: background 120ms ease !important;
+}
+
+#better-acsis-control .track::after {
+  position: absolute !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  content: "" !important;
+  transition: transform 120ms ease !important;
+}
+
+#better-acsis-control .switch input:checked + .track { background: #285e20 !important; }
+#better-acsis-control .switch input:checked + .track::after { transform: translateX(20px) !important; }
+#better-acsis-control .switch input:focus-visible + .track {
+  outline: 3px solid #ffd166 !important;
+  outline-offset: 3px !important;
+}
+
+/* ACSIS page refresh. Legacy mode removes this root class. */
+html.acsis-modern,
+html.acsis-modern body {
+  min-height: 100%;
+  background: #f3f6f4 !important;
+  color: #202824 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+}
+
+html.acsis-modern body {
+  margin: 0 !important;
+}
+
+html.acsis-modern #page-background-image,
+html.acsis-modern #page-background-top,
+html.acsis-modern .top-area,
+html.acsis-modern #header,
+html.acsis-modern #sidebar,
+html.acsis-modern .footer-row,
+html.acsis-modern #footer,
+html.acsis-modern .print-only,
+html.acsis-modern .titleBannerforPrint {
+  display: none !important;
+}
+
+html.acsis-modern #wrapper,
+html.acsis-modern .w1 {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.acsis-modern #main {
+  box-sizing: border-box !important;
+  width: min(100% - 40px, 1160px) !important;
+  max-width: 1160px !important;
+  min-width: 0 !important;
+  margin: 34px auto 64px !important;
+  padding: 0 !important;
+  float: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.acsis-modern #main .main-holder,
+html.acsis-modern #main .main-frame {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.acsis-modern #content {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(22px, 4vw, 44px) !important;
+  float: none !important;
+  overflow-wrap: anywhere;
+  background: #fff !important;
+  border: 1px solid #dce5df !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 20px rgb(20 48 36 / 7%) !important;
+}
+
+html.acsis-modern #content h1,
+html.acsis-modern #content h2,
+html.acsis-modern #content h3,
+html.acsis-modern #content h4 {
+  color: #173c2e !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+html.acsis-modern #content h1 {
+  margin: 0 0 24px !important;
+  padding: 0 0 16px !important;
+  border-bottom: 1px solid #dce5df !important;
+  font-size: clamp(25px, 3vw, 34px) !important;
+}
+
+html.acsis-modern #content h2 { margin: 30px 0 14px !important; font-size: 23px !important; }
+html.acsis-modern #content h3 { margin: 24px 0 12px !important; font-size: 19px !important; }
+html.acsis-modern #content p { margin: 0 0 16px !important; }
+
+html.acsis-modern #content a {
+  color: #176b4d !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html.acsis-modern #content a:hover { color: #0d4935 !important; }
+html.acsis-modern #content a:focus-visible,
+html.acsis-modern #content button:focus-visible,
+html.acsis-modern #content input:focus-visible,
+html.acsis-modern #content select:focus-visible,
+html.acsis-modern #content textarea:focus-visible {
+  outline: 3px solid #83b841 !important;
+  outline-offset: 2px !important;
+}
+
+html.acsis-modern #content .warning,
+html.acsis-modern #content .notice,
+html.acsis-modern #content .info,
+html.acsis-modern #content .message {
+  padding: 14px 16px !important;
+  background: #f1f7ed !important;
+  border: 1px solid #d6e7cc !important;
+  border-left: 4px solid #78a83b !important;
+  border-radius: 4px !important;
+}
+
+html.acsis-modern #content table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 18px 0 24px !important;
+  border-collapse: collapse !important;
+  border: 1px solid #dce5df !important;
+  background: #fff !important;
+}
+
+html.acsis-modern #content th,
+html.acsis-modern #content td {
+  padding: 11px 13px !important;
+  border: 1px solid #dce5df !important;
+  text-align: left;
+  vertical-align: top;
+}
+
+html.acsis-modern #content th {
+  background: #f1f5f2 !important;
+  color: #173c2e !important;
+  font-weight: 700 !important;
+}
+
+html.acsis-modern #content input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+html.acsis-modern #content select,
+html.acsis-modern #content textarea {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  min-height: 42px;
+  padding: 9px 11px !important;
+  color: #202824 !important;
+  background: #fff !important;
+  border: 1px solid #aebdb4 !important;
+  border-radius: 5px !important;
+  font: inherit !important;
+}
+
+html.acsis-modern #content textarea { min-height: 110px; }
+
+html.acsis-modern #content input[type="submit"],
+html.acsis-modern #content input[type="button"],
+html.acsis-modern #content button,
+html.acsis-modern #content .btn,
+html.acsis-modern #content a.button {
+  display: inline-block;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 10px 18px !important;
+  color: #fff !important;
+  background: #176b4d !important;
+  border: 1px solid #176b4d !important;
+  border-radius: 5px !important;
+  font: inherit !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+html.acsis-modern #content input[type="submit"]:hover,
+html.acsis-modern #content input[type="button"]:hover,
+html.acsis-modern #content button:hover,
+html.acsis-modern #content .btn:hover,
+html.acsis-modern #content a.button:hover {
+  background: #0d4935 !important;
+  border-color: #0d4935 !important;
+}
+
+html.acsis-modern #content img { max-width: 100%; height: auto; }
+
+@media (max-width: 700px) {
+  html.acsis-modern #main {
+    width: calc(100% - 20px) !important;
+    margin-top: 18px !important;
+    margin-bottom: 30px !important;
+  }
+
+  html.acsis-modern #content { padding: 20px 16px !important; }
+  html.acsis-modern #content table { display: block; overflow-x: auto; }
+}
+
+@media print {
+  #better-acsis-control { display: none !important; }
+}
+
+@media (max-width: 520px) {
+  #better-acsis-control .bar { min-height: 58px !important; padding-inline: 12px !important; gap: 10px !important; }
+  #better-acsis-control .brand { gap: 8px !important; }
+  #better-acsis-control .brand-mark { width: 32px !important; height: 32px !important; }
+  #better-acsis-control .brand-name { font-size: 13px !important; }
+  #better-acsis-control .brand-caption { font-size: 10px !important; }
+  #better-acsis-control .mode-control { gap: 7px !important; font-size: 12px !important; }
+}
