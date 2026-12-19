@@ -1,4 +1,36 @@
-/* The mode switch remains visible in both appearances. */
+@font-face {
+  font-family: "Metropolis";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/Metropolis-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Metropolis";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/Metropolis-Medium.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Metropolis";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/Metropolis-SemiBold.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Metropolis";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/Metropolis-Bold.woff") format("woff");
+}
+
+/* Keep the mode control available in both appearances. */
 #better-acsis-control {
   all: initial !important;
   box-sizing: border-box !important;
@@ -6,30 +38,32 @@
   position: sticky !important;
   top: 0 !important;
   z-index: 2147483646 !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  line-height: normal !important;
+  color: #444 !important;
+  font-family: "Metropolis", Arial, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
 }
 
 #better-acsis-control *,
 #better-acsis-control *::before,
 #better-acsis-control *::after {
   box-sizing: border-box !important;
+  font-family: inherit !important;
 }
 
 #better-acsis-control .bar {
-  min-height: 62px !important;
-  padding: 0 clamp(16px, 4vw, 44px) !important;
+  min-height: 82px !important;
+  padding: 0 max(20px, calc((100vw - 1400px) / 2 + 24px)) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 20px !important;
-  color: #fff !important;
-  background: #064b3b !important;
+  gap: 24px !important;
+  color: #444 !important;
+  background: rgb(255 255 255 / 98%) !important;
   border: 0 !important;
-  border-bottom: 3px solid #8dbf3f !important;
+  border-bottom: 1px solid #e2e7e4 !important;
   border-radius: 0 !important;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 14%) !important;
-  font-family: Arial, Helvetica, sans-serif !important;
+  box-shadow: 0 1px 6px rgb(33 39 33 / 8%) !important;
 }
 
 #better-acsis-control .brand {
@@ -40,40 +74,36 @@
 }
 
 #better-acsis-control .brand-mark {
-  width: 38px !important;
-  height: 38px !important;
-  display: grid !important;
-  place-items: center !important;
+  display: block !important;
+  width: 44px !important;
+  height: 44px !important;
   flex: 0 0 auto !important;
-  border: 1px solid rgb(255 255 255 / 65%) !important;
-  border-radius: 4px !important;
-  color: #fff !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  letter-spacing: .04em !important;
+  object-fit: contain !important;
+}
+
+#better-acsis-control .brand-copy {
+  display: block !important;
+  min-width: 0 !important;
 }
 
 #better-acsis-control .brand-name,
 #better-acsis-control .brand-caption {
   display: block !important;
-  color: #fff !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  text-decoration: none !important;
+  white-space: nowrap !important;
 }
 
 #better-acsis-control .brand-name {
-  overflow: hidden !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
+  color: #006341 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
 }
 
 #better-acsis-control .brand-caption {
   margin-top: 3px !important;
-  color: rgb(255 255 255 / 78%) !important;
-  font-size: 11px !important;
-  letter-spacing: .025em !important;
+  color: #555 !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
 }
 
 #better-acsis-control .mode-control {
@@ -81,23 +111,27 @@
   align-items: center !important;
   gap: 10px !important;
   flex: 0 0 auto !important;
-  color: #fff !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
+  color: #444 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
 }
 
 #better-acsis-control .mode-label {
-  color: #fff !important;
-  opacity: .7 !important;
-  transition: opacity 120ms ease !important;
+  color: #555 !important;
+  opacity: .82 !important;
+  transition: color 120ms ease, opacity 120ms ease !important;
 }
 
-#better-acsis-control .mode-label.active { opacity: 1 !important; }
+#better-acsis-control .mode-label.active {
+  color: #006341 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
 
 #better-acsis-control .switch {
   position: relative !important;
-  width: 44px !important;
-  height: 24px !important;
+  width: 46px !important;
+  height: 26px !important;
   display: inline-block !important;
   flex: 0 0 auto !important;
   margin: 0 !important;
@@ -119,90 +153,167 @@
 #better-acsis-control .track {
   position: absolute !important;
   inset: 0 !important;
-  border: 1px solid rgb(255 255 255 / 60%) !important;
+  border: 1px solid #006341 !important;
   border-radius: 99px !important;
-  background: rgb(255 255 255 / 18%) !important;
+  background: #006341 !important;
   cursor: pointer !important;
-  transition: background 120ms ease !important;
 }
 
 #better-acsis-control .track::after {
   position: absolute !important;
   top: 3px !important;
   left: 3px !important;
-  width: 16px !important;
-  height: 16px !important;
+  width: 18px !important;
+  height: 18px !important;
   border-radius: 50% !important;
   background: #fff !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%) !important;
   content: "" !important;
-  transition: transform 120ms ease !important;
+  transition: transform 140ms ease !important;
 }
 
-#better-acsis-control .switch input:checked + .track { background: #285e20 !important; }
-#better-acsis-control .switch input:checked + .track::after { transform: translateX(20px) !important; }
+#better-acsis-control .switch input:checked + .track::after {
+  transform: translateX(22px) !important;
+}
+
+#better-acsis-control .mode-control[data-current-mode="legacy"] .track {
+  border-color: #616a65 !important;
+  background: #616a65 !important;
+}
+
+#better-acsis-control .mode-control[data-current-mode="legacy"] .mode-label[data-mode="legacy"].active {
+  color: #37413b !important;
+}
+
 #better-acsis-control .switch input:focus-visible + .track {
-  outline: 3px solid #ffd166 !important;
+  outline: 3px solid #90c568 !important;
   outline-offset: 3px !important;
 }
 
-/* ACSIS page refresh. Legacy mode removes this root class. */
+/* College site palette and page defaults. */
 html.acsis-modern,
 html.acsis-modern body {
   min-height: 100%;
-  background: #f3f6f4 !important;
-  color: #202824 !important;
-  font-family: Arial, Helvetica, sans-serif !important;
+  color: #444 !important;
+  background: #fafafa !important;
+  font-family: "Metropolis", Arial, sans-serif !important;
   font-size: 16px !important;
-  line-height: 1.55 !important;
+  line-height: 1.5 !important;
+  -webkit-font-smoothing: antialiased;
 }
 
 html.acsis-modern body {
+  width: 100% !important;
+  min-width: 0 !important;
   margin: 0 !important;
+  visibility: visible !important;
 }
 
-html.acsis-modern #page-background-image,
-html.acsis-modern #page-background-top,
-html.acsis-modern .top-area,
-html.acsis-modern #header,
-html.acsis-modern #sidebar,
-html.acsis-modern .footer-row,
-html.acsis-modern #footer,
-html.acsis-modern .print-only,
-html.acsis-modern .titleBannerforPrint {
+/* Replace the old site chrome while preserving the app content and footer. */
+html.acsis-modern.acsis-supported-page #page-background-image:not(:has(#content)),
+html.acsis-modern.acsis-supported-page #page-background-top:not(:has(#content)),
+html.acsis-modern.acsis-supported-page .top-area:not(:has(#content)),
+html.acsis-modern.acsis-supported-page #header:not(:has(#content)),
+html.acsis-modern.acsis-supported-page .print-only:not(:has(#content)),
+html.acsis-modern.acsis-supported-page .titleBannerforPrint:not(:has(#content)) {
   display: none !important;
 }
 
 html.acsis-modern #wrapper,
+html.acsis-modern #page-background-image,
+html.acsis-modern #page-background-top,
 html.acsis-modern .w1 {
-  width: auto !important;
-  min-width: 0 !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
   max-width: none !important;
+  min-width: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 html.acsis-modern #main {
   box-sizing: border-box !important;
-  width: min(100% - 40px, 1160px) !important;
-  max-width: 1160px !important;
+  display: block !important;
+  width: min(calc(100% - 40px), 1400px) !important;
+  max-width: 1400px !important;
   min-width: 0 !important;
-  margin: 34px auto 64px !important;
+  min-height: 1px !important;
+  margin: 28px auto 56px !important;
   padding: 0 !important;
   float: none !important;
+  position: relative !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 html.acsis-modern #main .main-holder,
 html.acsis-modern #main .main-frame {
   box-sizing: border-box !important;
+  display: block !important;
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
   margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #main .main-frame {
+  display: grid !important;
+  grid-template-columns: minmax(225px, 270px) minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 28px !important;
+}
+
+/* Keep the existing ACSIS page navigation, but use the College link styling. */
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  float: none !important;
+  position: sticky !important;
+  top: 102px !important;
+  align-self: start !important;
+  max-height: calc(100vh - 118px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #fff !important;
+  border: 1px solid #e0e5e2 !important;
+  border-radius: 2px !important;
+  box-shadow: 0 1px 4px rgb(33 39 33 / 5%) !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar br {
+  display: none !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar .widget-container,
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar .widget-inner {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 18px !important;
   padding: 0 !important;
   float: none !important;
   background: transparent !important;
@@ -210,55 +321,183 @@ html.acsis-modern #main .main-frame {
   box-shadow: none !important;
 }
 
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar h4.title {
+  margin: 0 0 8px !important;
+  padding: 8px 9px !important;
+  color: #318077 !important;
+  border-bottom: 1px solid #e3e8e5 !important;
+  font: 700 12px/1.35 "Metropolis", Arial, sans-serif !important;
+  letter-spacing: .045em !important;
+  text-transform: uppercase !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar ul.menu {
+  display: grid !important;
+  gap: 2px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: transparent !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.menu-item {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  list-style: none !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.menu-item::before {
+  display: none !important;
+  content: none !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.menu-item > a {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 9px 10px !important;
+  color: #006341 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 2px !important;
+  font: 400 14px/1.4 "Metropolis", Arial, sans-serif !important;
+  text-decoration: none !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.menu-item > a:hover,
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.menu-item > a:focus-visible {
+  color: #0d6936 !important;
+  background: #f3f6f4 !important;
+  text-decoration: underline !important;
+}
+
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.acsis-current-page > a,
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.current-menu-item > a,
+html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar li.current_page_item > a {
+  color: #0d6936 !important;
+  background: #edf3ef !important;
+  border-left-color: #006341 !important;
+  font-weight: 700 !important;
+}
+
+/* ACSIS information and forms remain in place; the page layout is refreshed. */
 html.acsis-modern #content {
   box-sizing: border-box !important;
+  display: block !important;
   width: 100% !important;
-  max-width: none !important;
+  max-width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
-  padding: clamp(22px, 4vw, 44px) !important;
+  padding: clamp(24px, 3vw, 42px) !important;
   float: none !important;
-  overflow-wrap: anywhere;
+  position: relative !important;
+  overflow-wrap: anywhere !important;
+  color: #444 !important;
   background: #fff !important;
-  border: 1px solid #dce5df !important;
-  border-radius: 10px !important;
-  box-shadow: 0 5px 20px rgb(20 48 36 / 7%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.acsis-modern #content #mainDiv,
+html.acsis-modern #content form {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
 }
 
 html.acsis-modern #content h1,
 html.acsis-modern #content h2,
 html.acsis-modern #content h3,
-html.acsis-modern #content h4 {
-  color: #173c2e !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
+html.acsis-modern #content h4,
+html.acsis-modern #content h5,
+html.acsis-modern #content h6 {
+  font-family: "Metropolis", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.035em !important;
+  text-transform: none !important;
 }
 
 html.acsis-modern #content h1 {
-  margin: 0 0 24px !important;
-  padding: 0 0 16px !important;
-  border-bottom: 1px solid #dce5df !important;
-  font-size: clamp(25px, 3vw, 34px) !important;
+  margin: 0 0 26px !important;
+  padding: 0 !important;
+  color: #0d6936 !important;
+  border: 0 !important;
+  font-size: clamp(30px, 3.2vw, 40px) !important;
+  font-weight: 600 !important;
 }
 
-html.acsis-modern #content h2 { margin: 30px 0 14px !important; font-size: 23px !important; }
-html.acsis-modern #content h3 { margin: 24px 0 12px !important; font-size: 19px !important; }
-html.acsis-modern #content p { margin: 0 0 16px !important; }
+html.acsis-modern #content h1.breadcrumb {
+  margin: 0 0 20px !important;
+  padding: 0 0 12px !important;
+  color: #666 !important;
+  border-bottom: 1px solid #e2e7e4 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+}
+
+html.acsis-modern #content h2 {
+  margin: 30px 0 16px !important;
+  color: #318077 !important;
+  font-size: clamp(23px, 2.3vw, 28px) !important;
+  font-weight: 500 !important;
+}
+
+html.acsis-modern #content h3 {
+  margin: 24px 0 12px !important;
+  color: #222 !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+}
+
+html.acsis-modern #content h4,
+html.acsis-modern #content h5,
+html.acsis-modern #content h6 {
+  margin: 18px 0 8px !important;
+  color: #555 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em !important;
+}
+
+html.acsis-modern #content p {
+  margin: 0 0 16px !important;
+  font-family: "Metropolis", Arial, sans-serif !important;
+  line-height: 1.55 !important;
+}
 
 html.acsis-modern #content a {
-  color: #176b4d !important;
-  text-decoration: underline !important;
+  color: #006341 !important;
+  text-decoration: none !important;
   text-underline-offset: 2px;
 }
 
-html.acsis-modern #content a:hover { color: #0d4935 !important; }
+html.acsis-modern #content a:hover,
+html.acsis-modern #content a:focus-visible {
+  color: #0d6936 !important;
+  text-decoration: underline !important;
+}
+
 html.acsis-modern #content a:focus-visible,
 html.acsis-modern #content button:focus-visible,
 html.acsis-modern #content input:focus-visible,
 html.acsis-modern #content select:focus-visible,
 html.acsis-modern #content textarea:focus-visible {
-  outline: 3px solid #83b841 !important;
+  outline: 3px solid #90c568 !important;
   outline-offset: 2px !important;
 }
 
@@ -266,68 +505,230 @@ html.acsis-modern #content .warning,
 html.acsis-modern #content .notice,
 html.acsis-modern #content .info,
 html.acsis-modern #content .message {
-  padding: 14px 16px !important;
-  background: #f1f7ed !important;
-  border: 1px solid #d6e7cc !important;
-  border-left: 4px solid #78a83b !important;
-  border-radius: 4px !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  margin: 18px 0 !important;
+  padding: 14px 18px !important;
+  color: #333 !important;
+  background: #f5f6f5 !important;
+  border: 1px solid #dfe4e1 !important;
+  border-left: 4px solid #7b8981 !important;
+  border-radius: 2px !important;
+}
+
+html.acsis-modern #content .warning {
+  color: #594100 !important;
+  background: #fff8e5 !important;
+  border-color: #f0d895 !important;
+  border-left-color: #c99300 !important;
+}
+
+html.acsis-modern #content .notice {
+  color: #145237 !important;
+  background: #eff7f1 !important;
+  border-color: #c9e1cf !important;
+  border-left-color: #31804f !important;
+}
+
+html.acsis-modern #content .info {
+  color: #24515a !important;
+  background: #eff7f8 !important;
+  border-color: #c8e0e4 !important;
+  border-left-color: #318077 !important;
+}
+
+html.acsis-modern #content ul,
+html.acsis-modern #content ol {
+  margin-top: 10px !important;
+  margin-bottom: 20px !important;
+  padding-left: 24px !important;
+}
+
+html.acsis-modern #content li {
+  margin-bottom: 6px;
+}
+
+/* Cap old pixel-sized widgets and tables to the available content width. */
+html.acsis-modern #content [width],
+html.acsis-modern #content [style*="width" i] {
+  max-width: 100% !important;
 }
 
 html.acsis-modern #content table {
+  box-sizing: border-box !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 18px 0 24px !important;
   border-collapse: collapse !important;
-  border: 1px solid #dce5df !important;
   background: #fff !important;
 }
 
 html.acsis-modern #content th,
 html.acsis-modern #content td {
-  padding: 11px 13px !important;
-  border: 1px solid #dce5df !important;
+  padding: 10px 12px !important;
+  border-bottom: 1px solid #e1e6e3 !important;
   text-align: left;
   vertical-align: top;
 }
 
 html.acsis-modern #content th {
-  background: #f1f5f2 !important;
-  color: #173c2e !important;
-  font-weight: 700 !important;
+  color: #0d6936 !important;
+  background: #f3f5f3 !important;
+  font-weight: 600 !important;
 }
 
-html.acsis-modern #content input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+html.acsis-modern #content .RadGrid {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+html.acsis-modern #content .RadGrid .rgMasterTable {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+html.acsis-modern #content .RadGrid table {
+  margin: 0 !important;
+}
+
+html.acsis-modern #content .RadGrid .rgHeader {
+  color: #0d6936 !important;
+  background: #f3f5f3 !important;
+  border-bottom: 2px solid #b8c7be !important;
+  font-weight: 600 !important;
+}
+
+html.acsis-modern #content .RadGrid .rgAltRow {
+  background: #f7f9f7 !important;
+}
+
+html.acsis-modern #content .RadScheduler {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html.acsis-modern #content .RadScheduler .rsTopWrap {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+html.acsis-modern #content .RadScheduler [width],
+html.acsis-modern #content .RadScheduler [style*="width" i] {
+  max-width: none !important;
+}
+
+html.acsis-modern #content .RadScheduler .rsTopWrap {
+  max-width: 100% !important;
+}
+
+html.acsis-modern #content .RadScheduler table,
+html.acsis-modern #content .RadComboBox table {
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+}
+
+html.acsis-modern #content .RadScheduler td,
+html.acsis-modern #content .RadScheduler th {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #dfe4e1 !important;
+}
+
+html.acsis-modern #content .RadComboBox td {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.acsis-modern #content .RadComboBox,
+html.acsis-modern #content .RadComboBoxDropDown {
+  max-width: 100% !important;
+  font-family: "Metropolis", Arial, sans-serif !important;
+}
+
+html.acsis-modern #content .RadComboBox {
+  box-sizing: border-box !important;
+  background: #fff !important;
+  border: 1px solid #9daaa3 !important;
+  border-radius: 2px !important;
+}
+
+html.acsis-modern #content .RadComboBox .rcbInput {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  padding: 7px 10px !important;
+  color: #444 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font: 400 15px/1.4 "Metropolis", Arial, sans-serif !important;
+}
+
+html.acsis-modern #content .RadComboBox .rcbArrowCell {
+  background: #f3f5f3 !important;
+  border-left: 1px solid #d7dfda !important;
+}
+
+html.acsis-modern #content .RadComboBoxDropDown {
+  color: #444 !important;
+  background: #fff !important;
+  border: 1px solid #9daaa3 !important;
+  box-shadow: 0 5px 16px rgb(33 39 33 / 14%) !important;
+}
+
+html.acsis-modern #content input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not(.rcbInput):not(.rbDecorated),
 html.acsis-modern #content select,
 html.acsis-modern #content textarea {
   box-sizing: border-box !important;
   max-width: 100% !important;
   min-height: 42px;
   padding: 9px 11px !important;
-  color: #202824 !important;
+  color: #444 !important;
   background: #fff !important;
-  border: 1px solid #aebdb4 !important;
-  border-radius: 5px !important;
-  font: inherit !important;
+  border: 1px solid #9daaa3 !important;
+  border-radius: 2px !important;
+  font: 400 15px/1.4 "Metropolis", Arial, sans-serif !important;
 }
 
-html.acsis-modern #content textarea { min-height: 110px; }
+html.acsis-modern #content textarea {
+  min-height: 110px;
+}
+
+html.acsis-modern #content input[type="checkbox"],
+html.acsis-modern #content input[type="radio"] {
+  accent-color: #006341 !important;
+}
 
 html.acsis-modern #content input[type="submit"],
 html.acsis-modern #content input[type="button"],
+html.acsis-modern #content input[type="reset"],
+html.acsis-modern #content input.rbDecorated,
 html.acsis-modern #content button,
 html.acsis-modern #content .btn,
+html.acsis-modern #content .RadButton > a,
 html.acsis-modern #content a.button {
   display: inline-block;
+  box-sizing: border-box !important;
   min-height: 42px;
-  box-sizing: border-box;
+  max-width: 100% !important;
   padding: 10px 18px !important;
   color: #fff !important;
-  background: #176b4d !important;
-  border: 1px solid #176b4d !important;
-  border-radius: 5px !important;
-  font: inherit !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
+  background: #006341 !important;
+  border: 1px solid #006341 !important;
+  border-radius: 2px !important;
+  font: 600 15px/1.3 "Metropolis", Arial, sans-serif !important;
   text-align: center;
   text-decoration: none !important;
   cursor: pointer;
@@ -335,35 +736,283 @@ html.acsis-modern #content a.button {
 
 html.acsis-modern #content input[type="submit"]:hover,
 html.acsis-modern #content input[type="button"]:hover,
+html.acsis-modern #content input[type="reset"]:hover,
+html.acsis-modern #content input.rbDecorated:hover,
 html.acsis-modern #content button:hover,
 html.acsis-modern #content .btn:hover,
+html.acsis-modern #content .RadButton > a:hover,
 html.acsis-modern #content a.button:hover {
-  background: #0d4935 !important;
-  border-color: #0d4935 !important;
+  color: #fff !important;
+  background: #0d6936 !important;
+  border-color: #0d6936 !important;
 }
 
-html.acsis-modern #content img { max-width: 100%; height: auto; }
+html.acsis-modern #content img,
+html.acsis-modern #content video,
+html.acsis-modern #content canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
 
-@media (max-width: 700px) {
+html.acsis-modern #content iframe {
+  max-width: 100% !important;
+}
+
+/* Keep the real ACSIS footer and links, styled like the College footer. */
+html.acsis-modern.acsis-supported-page .footer-row,
+html.acsis-modern.acsis-supported-page #footer {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 56px 0 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  color: #fff !important;
+  background: #212721 !important;
+  border: 0 !important;
+  box-shadow: inset 0 12px 18px rgb(0 0 0 / 16%) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer .footer-holder {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding: 38px 24px 30px !important;
+  float: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer .columns {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+  gap: 26px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer .col {
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  background: transparent !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer .widget-container,
+html.acsis-modern.acsis-supported-page #footer .widget-inner {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer h4.title,
+html.acsis-modern.acsis-supported-page #footer h5,
+html.acsis-modern.acsis-supported-page #footer .heading {
+  margin: 0 0 12px !important;
+  color: #fff !important;
+  font: 600 16px/1.35 "Metropolis", Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer ul.menu {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: transparent !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer ul.menu li {
+  display: block !important;
+  margin: 0 0 7px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  list-style: none !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer ul.menu li::before {
+  display: none !important;
+  content: none !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer a {
+  color: #bbdca3 !important;
+  font: 400 14px/1.45 "Metropolis", Arial, sans-serif !important;
+  text-decoration: none !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer a:hover,
+html.acsis-modern.acsis-supported-page #footer a:focus-visible {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+
+html.acsis-modern.acsis-supported-page #footer a:focus-visible {
+  outline: 3px solid #90c568 !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 960px) {
   html.acsis-modern #main {
-    width: calc(100% - 20px) !important;
-    margin-top: 18px !important;
-    margin-bottom: 30px !important;
+    width: calc(100% - 32px) !important;
+    margin-top: 22px !important;
+    margin-bottom: 40px !important;
   }
 
-  html.acsis-modern #content { padding: 20px 16px !important; }
-  html.acsis-modern #content table { display: block; overflow-x: auto; }
+  html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #main .main-frame {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+
+  html.acsis-modern.acsis-supported-page.acsis-page-with-sidebar #sidebar {
+    position: static !important;
+    max-height: 34vh !important;
+  }
+
+  html.acsis-modern #content {
+    padding: 28px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #better-acsis-control .bar {
+    min-height: 68px !important;
+    padding-inline: 12px !important;
+    gap: 12px !important;
+  }
+
+  #better-acsis-control .brand {
+    gap: 8px !important;
+  }
+
+  #better-acsis-control .brand-mark {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  #better-acsis-control .brand-name {
+    font-size: 14px !important;
+  }
+
+  #better-acsis-control .brand-caption {
+    font-size: 10px !important;
+  }
+
+  #better-acsis-control .mode-control {
+    gap: 7px !important;
+    font-size: 12px !important;
+  }
+
+  #better-acsis-control .switch {
+    width: 42px !important;
+    height: 24px !important;
+  }
+
+  #better-acsis-control .track::after {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  #better-acsis-control .switch input:checked + .track::after {
+    transform: translateX(20px) !important;
+  }
+
+  html.acsis-modern #main {
+    width: calc(100% - 20px) !important;
+    margin-top: 14px !important;
+    margin-bottom: 28px !important;
+  }
+
+  html.acsis-modern #content {
+    padding: 22px 16px !important;
+  }
+
+  html.acsis-modern #content .RadGrid {
+    overflow-x: auto !important;
+  }
+
+  html.acsis-modern #content table:not(.RadCalendar):not(.rsHorizontalHeaderTable) {
+    margin-top: 14px !important;
+    margin-bottom: 18px !important;
+  }
+
+  html.acsis-modern.acsis-supported-page #footer .footer-holder {
+    padding: 30px 18px 24px !important;
+  }
+
+  html.acsis-modern.acsis-supported-page #footer .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 16px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  #better-acsis-control .brand-caption { display: none !important; }
+  #better-acsis-control .brand-name { font-size: 13px !important; }
+  #better-acsis-control .mode-control { gap: 6px !important; }
+  #better-acsis-control .mode-label { font-size: 11px !important; }
+
+  html.acsis-modern.acsis-supported-page #footer .columns {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Keep the selector compact and quiet while the original ACSIS page is active. */
+#better-acsis-control.legacy-mode .bar {
+  min-height: 52px !important;
+  background: #f2f3f2 !important;
+  border-bottom-color: #d5dad7 !important;
+  box-shadow: 0 1px 3px rgb(33 39 33 / 7%) !important;
+}
+
+#better-acsis-control.legacy-mode .brand-mark {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+#better-acsis-control.legacy-mode .brand-name {
+  color: #444 !important;
+  font-size: 14px !important;
+}
+
+#better-acsis-control.legacy-mode .brand-caption {
+  display: none !important;
+}
+
+#better-acsis-control.legacy-mode .mode-control {
+  font-size: 13px !important;
 }
 
 @media print {
   #better-acsis-control { display: none !important; }
-}
+  html.acsis-modern.acsis-supported-page #sidebar,
+  html.acsis-modern.acsis-supported-page .footer-row,
+  html.acsis-modern.acsis-supported-page #footer {
+    display: none !important;
+  }
 
-@media (max-width: 520px) {
-  #better-acsis-control .bar { min-height: 58px !important; padding-inline: 12px !important; gap: 10px !important; }
-  #better-acsis-control .brand { gap: 8px !important; }
-  #better-acsis-control .brand-mark { width: 32px !important; height: 32px !important; }
-  #better-acsis-control .brand-name { font-size: 13px !important; }
-  #better-acsis-control .brand-caption { font-size: 10px !important; }
-  #better-acsis-control .mode-control { gap: 7px !important; font-size: 12px !important; }
+  html.acsis-modern.acsis-supported-page .print-only,
+  html.acsis-modern.acsis-supported-page .titleBannerforPrint {
+    display: initial !important;
+  }
 }
