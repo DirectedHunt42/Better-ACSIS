@@ -3,6 +3,8 @@
   const storageKey = "acsisLegacyMode";
   const host = document.createElement("div");
   const supportsModernLayout = Boolean(document.querySelector("#content"));
+  const welcomeHeading = document.querySelector("#content h1.breadcrumb")?.textContent.trim();
+  const isWelcomePage = /^welcome to the algonquin college student information system/i.test(welcomeHeading || "");
   const menuWidgets = supportsModernLayout
     ? Array.from(document.querySelectorAll("#sidebar .widget-container.widget_nav_menu"))
       .filter((widget) => widget.querySelector("h4.title") && widget.querySelector("a[href]"))
@@ -10,6 +12,13 @@
   const hasMenu = menuWidgets.length > 0;
   const hasSidebar = menuWidgets.length > 0 && Boolean(document.querySelector("#main .main-frame"));
   const isEntryPage = supportsModernLayout && Boolean(document.querySelector("#loginForm, #uaFormDiv"));
+  if (isEntryPage) {
+    document.querySelectorAll("#loginForm tr").forEach((row) => {
+      if (!row.textContent.trim() && !row.querySelector("input, select, textarea, button, a, img")) {
+        row.classList.add("acsis-empty-row");
+      }
+    });
+  }
   const originalFaviconLinks = Array.from(document.head.querySelectorAll('link[rel~="icon"]'));
   const savedFaviconLinks = originalFaviconLinks.map((link) => link.cloneNode(true));
   // Local copies of the favicon files declared by algonquincollege.com.
@@ -60,26 +69,39 @@
     nav.hidden = true;
     nav.setAttribute("aria-label", "ACSIS navigation");
 
-    const seenMenus = new Set();
-    let groupNumber = 0;
+    const menuGroups = new Map();
     menuWidgets.forEach((widget) => {
       const heading = widget.querySelector("h4.title");
       const list = widget.querySelector("ul.menu");
       const title = heading?.textContent.trim().replace(/\s+/g, " ");
       if (!title) return;
 
-      const menuLinks = Array.from(list?.querySelectorAll("a[href]") || []);
       const links = Array.from(widget.querySelectorAll("a[href]"));
       if (!links.length) return;
-      const signature = `${title}|${links.map((link) => link.href).join("|")}`;
-      if (seenMenus.has(signature)) return;
-      seenMenus.add(signature);
 
-      groupNumber += 1;
+      const key = title.toLocaleLowerCase();
+      let menuGroup = menuGroups.get(key);
+      if (!menuGroup) {
+        menuGroup = { title, links: [], seenLinks: new Set(), hasMenuList: false };
+        menuGroups.set(key, menuGroup);
+      }
+      menuGroup.hasMenuList ||= Boolean(list?.querySelector("a[href]"));
+
+      links.forEach((link) => {
+        const signature = `${link.href}|${link.textContent.trim().replace(/\s+/g, " ")}`;
+        if (menuGroup.seenLinks.has(signature)) return;
+        menuGroup.seenLinks.add(signature);
+        menuGroup.links.push(link);
+      });
+    });
+
+    let groupNumber = 0;
+    menuGroups.forEach(({ title, links, hasMenuList }) => {
+      if (!links.length) return;
       const group = document.createElement("div");
       group.className = "acsis-nav-group";
 
-      if (!menuLinks.length && links.length === 1) {
+      if (!hasMenuList && links.length === 1) {
         const directLink = links[0].cloneNode(true);
         directLink.classList.add("acsis-nav-direct-link");
         directLink.removeAttribute("id");
@@ -88,25 +110,25 @@
         return;
       }
 
+      groupNumber += 1;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "acsis-nav-toggle";
       button.textContent = title;
       button.setAttribute("aria-expanded", "false");
 
-      const clonedList = menuLinks.length ? list.cloneNode(true) : document.createElement("ul");
-      if (!menuLinks.length) {
-        clonedList.className = "menu";
-      }
-      const menuLinkSet = new Set(menuLinks);
-      links.filter((link) => !menuLinkSet.has(link)).forEach((link) => {
+      const clonedList = document.createElement("ul");
+      clonedList.className = "menu acsis-nav-menu";
+      clonedList.id = `better-acsis-nav-menu-${groupNumber}`;
+      links.forEach((link) => {
         const item = document.createElement("li");
-        item.append(link.cloneNode(true));
+        const sourceItem = link.closest("li");
+        if (sourceItem?.className) item.className = sourceItem.className;
+        const clonedLink = link.cloneNode(true);
+        clonedLink.removeAttribute("id");
+        item.append(clonedLink);
         clonedList.append(item);
       });
-      clonedList.classList.add("acsis-nav-menu");
-      clonedList.id = `better-acsis-nav-menu-${groupNumber}`;
-      clonedList.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
       button.setAttribute("aria-controls", clonedList.id);
 
       group.append(button, clonedList);
@@ -235,6 +257,7 @@
     root.classList.toggle("acsis-page-with-sidebar", hasSidebar);
     root.classList.toggle("acsis-page-has-menu", hasMenu);
     root.classList.toggle("acsis-entry-page", isEntryPage);
+    root.classList.toggle("acsis-welcome-page", isWelcomePage);
     host.classList.toggle("legacy-mode", useLegacy);
     if (topNavigation) {
       topNavigation.hidden = useLegacy;
